@@ -16,7 +16,7 @@ Run these in `web/`:
 ```sh
 npm install               # install dependencies for all apps
 npm run dev -w countdown  # develop an app that has a build step
-npx vite helloworld       # develop a plain HTML app
+npx vite my-app           # develop a plain HTML app
 npm run build             # build everything into dist/
 npm run preview           # serve dist/ locally
 ```

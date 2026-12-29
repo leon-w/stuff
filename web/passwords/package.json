@@ -1,0 +1,14 @@
+{
+  "name": "passwords",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "npm test && tsc && vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/martian-mono": "^6.0.2",
+    "@fontsource-variable/sofia-sans": "^6.0.0"
+  }
+}

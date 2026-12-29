@@ -1,0 +1,589 @@
+:root {
+    --blue: light-dark(#2743a6, #6f8cf0);
+    --blue-deep: light-dark(#1d3285, #0b1130);
+    --envelope: light-dark(#d5def5, #1a2658);
+    --print: light-dark(#8ea3df, #35488f);
+    --paper: light-dark(#ffffff, #0e1430);
+    --desk: light-dark(#f2f5fc, #0a0f26);
+    --line: light-dark(#c3cde9, #2b3768);
+    --ink: light-dark(#131d42, #edf0fb);
+    --muted: light-dark(#55608a, #a4aed3);
+    --red: light-dark(#c9301c, #ff8a75);
+    --on-blue: light-dark(#ffffff, #0a0f26);
+
+    color-scheme: light dark;
+    font-family: "Sofia Sans Variable", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+    background: var(--desk);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+body,
+h2,
+p,
+ol,
+fieldset,
+legend {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible,
+label:has(> input:focus-visible) > span {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+}
+
+.sr-only,
+.modes input,
+.chips input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.mono,
+code {
+    font-family: "Martian Mono Variable", ui-monospace, monospace;
+    font-feature-settings: "calt" 0;
+}
+
+form {
+    --edge: max(20px, calc((100vw - 1120px) / 2));
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+/* ---------- modes ---------- */
+
+.modes {
+    display: flex;
+    padding: 0 var(--edge);
+    background: var(--blue-deep);
+    color: #fff;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.modes legend {
+    float: left;
+}
+
+.modes label {
+    position: relative;
+    cursor: pointer;
+}
+
+.modes span {
+    display: block;
+    padding: 17px 20px 16px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.modes span:hover {
+    background: rgb(255 255 255 / 0.1);
+}
+
+.modes :checked + span {
+    background: var(--envelope);
+    color: var(--ink);
+}
+
+.modes :focus-visible + span {
+    outline-offset: -5px;
+}
+
+/* ---------- envelope ---------- */
+
+.envelope {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 36px var(--edge) 26px;
+    background: var(--envelope);
+    overflow: hidden;
+}
+
+.tint {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--print);
+    stroke-width: 1.5;
+}
+
+.tint .layer {
+    width: calc(100% + 200px);
+    height: calc(100% + 200px);
+    stroke: none;
+    transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.window {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    /* always the same, so that the controls stay in place */
+    height: clamp(210px, 27vh, 340px);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow:
+        inset 0 2px 5px rgb(19 29 66 / 0.28),
+        0 0 0 1px var(--print);
+    transition: background-color 0.25s;
+}
+
+.window > * {
+    grid-area: 1 / 1;
+}
+
+#secrets {
+    container-type: inline-size;
+    list-style: none;
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    transition: opacity 0.2s;
+}
+
+#secrets code {
+    display: block;
+    user-select: all;
+    word-break: break-all;
+    font-weight: 500;
+}
+
+#secrets.passphrase code {
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.digit {
+    color: var(--blue);
+}
+
+.symbol {
+    color: var(--red);
+}
+
+.uuid .symbol {
+    color: var(--muted);
+}
+
+.one li {
+    padding: 16px clamp(20px, 5cqw, 52px);
+}
+
+/* long secrets get smaller, but everything up to about 40 characters stays within two lines */
+.one code {
+    font-size: clamp(21px, calc(210cqw / var(--characters)), 64px);
+    line-height: 1.35;
+    text-align: center;
+}
+
+/* these are easier to compare on a single line */
+.one.uuid code {
+    font-size: clamp(13px, calc(125cqw / var(--characters)), 40px);
+}
+
+.many li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 12px 9px 24px;
+}
+
+.many li + li {
+    border-top: 1px solid var(--line);
+}
+
+.many code {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(13px, 1.7cqw, 17px);
+}
+
+.many button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: none;
+    color: var(--blue);
+    font-weight: 650;
+}
+
+.many button:hover {
+    background: var(--envelope);
+}
+
+#hidden-note {
+    justify-self: center;
+    padding: 10px 18px;
+    border-radius: 99px;
+    background: var(--envelope);
+    font-weight: 600;
+}
+
+.is-hidden .window {
+    background: transparent;
+}
+
+.is-hidden #secrets {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.actions {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.actions button {
+    min-width: 112px;
+    padding: 15px 24px;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--print);
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1;
+}
+
+.actions button:hover {
+    background: var(--desk);
+}
+
+.actions .primary {
+    min-width: 200px;
+    background: var(--blue);
+    color: var(--on-blue);
+    box-shadow: none;
+}
+
+.actions .primary:hover {
+    background: color-mix(in oklab, var(--blue), var(--ink) 25%);
+}
+
+.actions .primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* ---------- controls ---------- */
+
+.controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px 72px;
+    padding: 28px var(--edge) 24px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field > label,
+legend {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 650;
+}
+
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+input[type="number"],
+#symbol-set {
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+}
+
+input[type="number"] {
+    width: 84px;
+    font-size: 19px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+    display: none;
+}
+
+#symbol-set {
+    width: 100%;
+    font-size: 16px;
+}
+
+#symbol-set:disabled {
+    opacity: 0.45;
+}
+
+input[type="range"] {
+    --thumb: 28px;
+
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--blue) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--filled)),
+        var(--line) 0
+    );
+}
+
+input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--line);
+}
+
+input[type="range"]::-moz-range-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--blue);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: -10px;
+    border: 7px solid var(--blue);
+    border-radius: 50%;
+    background: var(--paper);
+}
+
+input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 7px solid var(--blue);
+    border-radius: 50%;
+    background: var(--paper);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chips label {
+    position: relative;
+    cursor: pointer;
+}
+
+.chips span {
+    display: block;
+    padding: 13px 17px;
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.chips span:hover {
+    box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.chips :checked + span {
+    background: var(--blue);
+    color: var(--on-blue);
+    box-shadow: none;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+}
+
+.check input {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    accent-color: var(--blue);
+}
+
+.check .mono {
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+/* ---------- strength ---------- */
+
+#strength {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+#bits {
+    display: grid;
+    grid-template-columns: repeat(32, 1fr);
+    gap: 3px;
+    margin: 14px 0 12px;
+}
+
+#bits i {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: var(--line);
+    transition: background-color 0.2s;
+}
+
+#bits .on {
+    background: var(--blue);
+}
+
+#explanation {
+    min-height: 2.8em;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+.count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.count label {
+    margin: 0;
+}
+
+.stepper {
+    display: flex;
+    gap: 6px;
+}
+
+.stepper button {
+    width: 46px;
+    border-radius: 10px;
+    background: var(--envelope);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.stepper button:hover {
+    background: var(--line);
+}
+
+footer,
+noscript {
+    padding: 0 var(--edge) 28px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+@media (max-width: 760px) {
+    .modes {
+        padding: 0;
+    }
+
+    .modes label {
+        flex: 1;
+        text-align: center;
+    }
+
+    .modes span {
+        padding-inline: 12px;
+        font-size: 16px;
+    }
+
+    .envelope {
+        flex: none;
+        gap: 14px;
+        padding: 22px 16px 18px;
+    }
+
+    .actions button {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 12px;
+    }
+
+    .actions .primary {
+        flex: 2;
+        min-width: 0;
+    }
+
+    .controls {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 26px;
+    }
+
+    .many li {
+        padding-left: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

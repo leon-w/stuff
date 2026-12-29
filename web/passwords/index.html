@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="description" content="Passwords, passphrases, PINs, keys and UUIDs, made on your device." />
+        <meta name="theme-color" content="#2743A6" />
+        <meta name="referrer" content="no-referrer" />
+        <link rel="manifest" href="/manifest.json" />
+        <title>Password generator</title>
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to generate passwords on your device.</noscript>
+        <form autocomplete="off">
+            <fieldset class="modes">
+                <legend class="sr-only">What to generate</legend>
+                <label><input type="radio" name="mode" value="password" checked /><span>Password</span></label>
+                <label><input type="radio" name="mode" value="passphrase" /><span>Passphrase</span></label>
+                <label><input type="radio" name="mode" value="pin" /><span>PIN</span></label>
+                <label><input type="radio" name="mode" value="key" /><span>Key</span></label>
+                <label><input type="radio" name="mode" value="uuid" /><span>UUID</span></label>
+            </fieldset>
+
+            <main class="envelope">
+                <svg class="tint" aria-hidden="true">
+                    <defs>
+                        <pattern id="wave-a" width="36" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+                            <path d="M-9 4.5q9-8 18 0t18 0 18 0" />
+                        </pattern>
+                        <pattern id="wave-b" width="36" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+                            <path d="M-9 4.5q9-8 18 0t18 0 18 0" />
+                        </pattern>
+                    </defs>
+                    <rect class="layer" x="-100" y="-100" fill="url(#wave-a)" />
+                    <rect class="layer" x="-100" y="-100" fill="url(#wave-b)" />
+                </svg>
+
+                <div class="window">
+                    <ol id="secrets"></ol>
+                    <p id="hidden-note" hidden>Hidden. You can still copy.</p>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="copy" class="primary">Copy</button>
+                    <button type="button" id="again">New</button>
+                    <button type="button" id="hide" aria-pressed="false">Hide</button>
+                </div>
+            </main>
+
+            <div class="controls">
+                <section class="options" data-mode="password">
+                    <div class="field">
+                        <label for="password-length">Length</label>
+                        <div class="slider">
+                            <input type="range" min="4" max="64" data-for="password.length" aria-label="Length" />
+                            <input type="number" id="password-length" name="password.length" min="4" max="256" value="20" />
+                        </div>
+                    </div>
+                    <fieldset class="field">
+                        <legend>Characters</legend>
+                        <div class="chips">
+                            <label><input type="checkbox" name="password.lower" checked /><span>a–z</span></label>
+                            <label><input type="checkbox" name="password.upper" checked /><span>A–Z</span></label>
+                            <label><input type="checkbox" name="password.digits" checked /><span>0–9</span></label>
+                            <label><input type="checkbox" name="password.symbols" checked /><span>Symbols</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="field">
+                        <label for="symbol-set">Allowed symbols</label>
+                        <input
+                            id="symbol-set"
+                            class="mono"
+                            name="password.symbolSet"
+                            value="!#$%&amp;*+-=?@^_"
+                            maxlength="64"
+                            autocapitalize="off"
+                            spellcheck="false"
+                        />
+                    </div>
+                    <label class="check">
+                        <input type="checkbox" name="password.noLookalikes" />
+                        <span>Leave out lookalikes such as <b class="mono">l&nbsp;1&nbsp;I</b> and <b class="mono">O&nbsp;0</b></span>
+                    </label>
+                </section>
+
+                <section class="options" data-mode="passphrase" hidden>
+                    <div class="field">
+                        <label for="passphrase-words">Words</label>
+                        <div class="slider">
+                            <input type="range" min="3" max="12" data-for="passphrase.words" aria-label="Words" />
+                            <input type="number" id="passphrase-words" name="passphrase.words" min="3" max="24" value="6" />
+                        </div>
+                    </div>
+                    <fieldset class="field">
+                        <legend>Between the words</legend>
+                        <div class="chips">
+                            <label><input type="radio" name="passphrase.separator" value="-" checked /><span>Hyphen</span></label>
+                            <label><input type="radio" name="passphrase.separator" value=" " /><span>Space</span></label>
+                            <label><input type="radio" name="passphrase.separator" value="." /><span>Dot</span></label>
+                            <label><input type="radio" name="passphrase.separator" value="_" /><span>Underscore</span></label>
+                        </div>
+                    </fieldset>
+                    <label class="check">
+                        <input type="checkbox" name="passphrase.capitalize" />
+                        <span>Capitalize the words</span>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="passphrase.number" />
+                        <span>Add a digit to one of the words</span>
+                    </label>
+                </section>
+
+                <section class="options" data-mode="pin" hidden>
+                    <div class="field">
+                        <label for="pin-length">Digits</label>
+                        <div class="slider">
+                            <input type="range" min="3" max="16" data-for="pin.length" aria-label="Digits" />
+                            <input type="number" id="pin-length" name="pin.length" min="3" max="64" value="6" />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="options" data-mode="key" hidden>
+                    <fieldset class="field">
+                        <legend>Size</legend>
+                        <div class="chips">
+                            <label><input type="radio" name="key.bytes" value="16" /><span>128 bit</span></label>
+                            <label><input type="radio" name="key.bytes" value="32" checked /><span>256 bit</span></label>
+                            <label><input type="radio" name="key.bytes" value="64" /><span>512 bit</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="field">
+                        <legend>Format</legend>
+                        <div class="chips">
+                            <label><input type="radio" name="key.format" value="hex" checked /><span>Hex</span></label>
+                            <label><input type="radio" name="key.format" value="base64" /><span>Base64</span></label>
+                            <label><input type="radio" name="key.format" value="base64url" /><span>Base64 for URLs</span></label>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section class="options" data-mode="uuid" hidden>
+                    <fieldset class="field">
+                        <legend>Version</legend>
+                        <div class="chips">
+                            <label><input type="radio" name="uuid.version" value="4" checked /><span>4, random</span></label>
+                            <label><input type="radio" name="uuid.version" value="7" /><span>7, sortable by time</span></label>
+                        </div>
+                    </fieldset>
+                    <label class="check">
+                        <input type="checkbox" name="uuid.hyphens" checked />
+                        <span>With hyphens</span>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="uuid.uppercase" />
+                        <span>Uppercase</span>
+                    </label>
+                </section>
+
+                <section class="summary">
+                    <h2 id="strength"></h2>
+                    <div id="bits" aria-hidden="true"></div>
+                    <p id="explanation"></p>
+                    <div class="field count">
+                        <label for="count">How many</label>
+                        <div class="stepper">
+                            <button type="button" id="fewer" aria-label="Fewer">−</button>
+                            <input type="number" id="count" name="count" min="1" max="500" value="1" />
+                            <button type="button" id="more" aria-label="More">+</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer>
+                Made with your browser’s cryptographic random generator. Nothing leaves this device, and only your settings
+                are remembered, never what was generated.
+            </footer>
+            <div id="status" class="sr-only" role="status"></div>
+        </form>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
