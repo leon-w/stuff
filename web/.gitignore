@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# the root .gitignore excludes these, but web apps need their assets
+!*.png
+!*.jpg
+!*.jpeg
+!*.txt

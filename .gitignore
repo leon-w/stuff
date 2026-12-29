@@ -10,5 +10,3 @@ target/
 *.png
 *.jpg
 *.jpeg
-
-web/__build__/
