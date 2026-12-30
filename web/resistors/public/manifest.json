@@ -1,0 +1,15 @@
+{
+  "short_name": "Resistors",
+  "name": "Resistor color codes",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0a7255",
+  "background_color": "#0a7255"
+}
