@@ -1,6 +1,10 @@
 # web
 
-Small web apps, deployed together to GitHub Pages. Every folder with an `index.html` is an app and is served at `/<folder>/`.
+Small web apps, deployed together to GitHub Pages. Every folder with an `index.html` is an app and is served at [leon-w.github.io/stuff](https://leon-w.github.io/stuff/)`/<folder>/`.
+
+- [countdown](countdown): [open](https://leon-w.github.io/stuff/countdown/)
+- [passwords](passwords): [open](https://leon-w.github.io/stuff/passwords/)
+- [resistors](resistors): [open](https://leon-w.github.io/stuff/resistors/)
 
 ## Adding an app
 

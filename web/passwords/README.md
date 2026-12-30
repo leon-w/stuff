@@ -1,5 +1,7 @@
 # passwords
 
+**[Open the app](https://leon-w.github.io/stuff/passwords/)**
+
 Generates passwords, passphrases, PINs, keys and UUIDs (version 4 and 7). Everything happens in the browser.
 
 ## Security
