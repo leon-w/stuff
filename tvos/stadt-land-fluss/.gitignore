@@ -1,0 +1,6 @@
+# personal Xcode state
+xcuserdata/
+
+# the app icons, images are ignored in the rest of the repo
+!StadtLandFluss/Assets.xcassets/**/*.jpg
+!StadtLandFluss/Assets.xcassets/**/*.png
