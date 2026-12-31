@@ -5,6 +5,7 @@ Small web apps, deployed together to GitHub Pages. Every folder with an `index.h
 - [countdown](countdown): [open](https://leon-w.github.io/stuff/countdown/)
 - [passwords](passwords): [open](https://leon-w.github.io/stuff/passwords/)
 - [resistors](resistors): [open](https://leon-w.github.io/stuff/resistors/)
+- [stadt-land-fluss](stadt-land-fluss): [open](https://leon-w.github.io/stuff/stadt-land-fluss/)
 
 ## Adding an app
 

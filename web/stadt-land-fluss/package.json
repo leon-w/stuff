@@ -1,0 +1,19 @@
+{
+  "name": "stadt-land-fluss",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "npm test && tsc && vite build"
+  },
+  "dependencies": {
+    "@fontsource/dinish": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}
